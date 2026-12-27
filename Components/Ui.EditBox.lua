@@ -169,7 +169,9 @@ Bagshui:AddComponent(function()
     editBox.cursorOffset = 0
     editBox.cursorHeight = 0
     editBox.bagshuiData.textChangedProgrammatically = 0
-    editBox:SetScript("OnUpdate", _G.ScrollingEdit_OnUpdate)
+    editBox:SetScript("OnUpdate", function()
+      _G.ScrollingEdit_OnUpdate(_G.this.bagshuiData.scrollFrame)
+    end)
     editBox:SetScript("OnCursorChanged", self._createScrollableEditBox_OnCursorChanged)
     editBox:SetScript("OnTextSet", self._createScrollableEditBox_OnTextSet)
     editBox:SetScript("OnTextChanged", self._createScrollableEditBox_OnTextChanged)
